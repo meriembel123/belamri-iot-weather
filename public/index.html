@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Station météo IoT – Alger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Station météo IoT</h1>
+    <p>Alger (36,75 N – 3,06 E) · données Open-Meteo, collecte automatique toutes les heures</p>
+  </header>
+
+  <main>
+    <section class="current" aria-live="polite">
+      <div class="gauge temp">
+        <span class="label">Température</span>
+        <span class="value"><span id="temperature">--</span><small>°C</small></span>
+      </div>
+      <div class="gauge hum">
+        <span class="label">Humidité</span>
+        <span class="value"><span id="humidity">--</span><small>%</small></span>
+      </div>
+      <div class="actions">
+        <p id="updated">Aucune lecture pour l'instant.</p>
+        <button id="fetchBtn" type="button">Fetch Now</button>
+        <p id="status" role="status"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Dernières 24 heures <span id="count24" class="count"></span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date et heure</th><th>Température (°C)</th><th>Humidité (%)</th></tr></thead>
+          <tbody id="last24Body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Toutes les lectures enregistrées <span id="countAll" class="count"></span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date et heure</th><th>Température (°C)</th><th>Humidité (%)</th><th></th></tr></thead>
+          <tbody id="allBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>BELAMRI Meriem – Master 2 RT, USTHB – PSet 5 Part 3</footer>
+  <script src="script.js"></script>
+</body>
+</html>
